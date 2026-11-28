@@ -1,102 +1,131 @@
-# do-not-disturb-opus
+# Do Not Disturb Opus
 
-A Claude Code plugin. Your Sonnet main session does the small work itself. An Opus subagent is woken only for heavy reasoning or after two failed fixes, with a one-line wake notice.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## What it does
+A Claude Code plugin that lets Sonnet do the everyday work and wakes Opus only when the problem deserves it.
 
-The plugin adds two things:
+Most prompts are small: a rename, a quick fix, a lookup. Some need real thought. Running Opus for all of them costs more than it has to, and switching models by hand is easy to forget. This plugin gives Claude a rule for when to ask for the bigger brain.
 
-- A subagent, `do-not-disturb-opus:deep-thinker`, which runs on Opus.
-- A SessionStart hook that adds routing instructions to the session (on startup, resume, `/clear` and compaction).
+It's one subagent, one hook and a few lines of plain text. Read them, change them, make them your own.
 
-## How routing works
+## Installation (30-second setup)
 
-| Task | Handled by |
-|------|------------|
-| Quick fixes, small edits, lookups, commands, summaries, conversation | Main session (Sonnet) |
-| Brainstorming, architecture, planning, hard debugging, design reviews | `deep-thinker` (Opus) |
-| A problem where the main session's fix has failed twice | `deep-thinker` (Opus), given what was tried and the errors |
+### 1. Get the plugin
 
-Before calling Opus, Claude is told to say in one line:
+<details>
+<summary><strong>From GitHub</strong></summary>
 
-```
-Waking Opus: <reason>
+```bash
+claude plugin marketplace add AdityaJogdand/do-not-disturb-opus
+claude plugin install do-not-disturb-opus@do-not-disturb-opus
 ```
 
-The subagent starts without the chat history, so the main session passes it the goal, context, file paths and constraints, then checks the result before reporting it.
+To update:
 
-## Requirements
+```bash
+claude plugin marketplace update do-not-disturb-opus
+claude plugin update do-not-disturb-opus@do-not-disturb-opus
+```
 
-- Claude Code
-- A POSIX shell with `cat` (used by the hook)
-- Access to Opus on your plan or API account
+</details>
 
-## Install
-
-Inside Claude Code:
+<details>
+<summary><strong>Inside Claude Code</strong></summary>
 
 ```
 /plugin marketplace add AdityaJogdand/do-not-disturb-opus
 /plugin install do-not-disturb-opus@do-not-disturb-opus
 ```
 
-Or from a shell:
+</details>
 
-```
-claude plugin marketplace add AdityaJogdand/do-not-disturb-opus
-claude plugin install do-not-disturb-opus@do-not-disturb-opus
-```
+<details>
+<summary><strong>Local clone</strong> (editable files)</summary>
 
-Local install, from a clone on disk:
-
-```
+```bash
 git clone https://github.com/AdityaJogdand/do-not-disturb-opus.git
-claude plugin marketplace add /path/to/do-not-disturb-opus
+claude plugin marketplace add ./do-not-disturb-opus
 claude plugin install do-not-disturb-opus@do-not-disturb-opus
 ```
 
-Restart Claude Code after installing.
+</details>
 
-## Set Sonnet as the main model
+### 2. Set Sonnet as your main model
 
-The plugin does not set the main model. Add this to `~/.claude/settings.json`:
+The plugin does not set the main model. Add `model` to `~/.claude/settings.json`:
 
 ```json
 { "model": "sonnet" }
 ```
 
-Or start a single session with:
+Or start a single session with `claude --model sonnet`.
+
+### 3. Restart Claude Code. Opus can go back to sleep.
+
+You need Claude Code, access to Opus on your plan or API account, and a POSIX shell with `cat` (used by the hook).
+
+## Why This Plugin Exists
+
+### #1: Small Jobs Don't Need The Big Model
+
+**The Problem**. If Opus is your main model, it handles every typo and every "run the tests".
+
+**The Fix** is to keep Sonnet in the main session. Quick fixes, small edits, lookups, commands, summaries and conversation stay there, with no handoff.
+
+### #2: Hard Problems Need More Thought
+
+**The Problem**. Architecture, planning, hard debugging and design reviews are where you want the stronger model, and you may not remember to switch.
+
+**The Fix** is [`deep-thinker`](./agents/deep-thinker.md), an Opus subagent. Sonnet passes it the goal, context, file paths and constraints, then checks the result before reporting it to you.
+
+<details>
+<summary>Example</summary>
+
+- **Stays with Sonnet**: "Rename this variable and update its uses."
+- **Wakes Opus**: "Brainstorm the architecture for a URL shortener."
+
+</details>
+
+### #3: The Same Fix Keeps Failing
+
+**The Problem**. An agent can keep retrying variations of an idea that doesn't work.
+
+**The Fix** is an escalation rule: after two failed fixes for the same problem, Sonnet hands it to Opus along with what was tried and the errors.
+
+### #4: You Should Know When Opus Wakes Up
+
+**The Problem**. Opus costs more, and a silent handoff hides when you're paying for it.
+
+**The Fix** is a wake notice. Before calling Opus, Claude is told to say why in one line:
 
 ```
-claude --model sonnet
+Waking Opus: <reason>
 ```
 
-## Example prompts
+> [!NOTE]
+> Routing is prompt-based, so it is not guaranteed. Claude may handle a heavy task itself, delegate a small one, or skip the notice. Conflicting rules in your own `CLAUDE.md`, or other agents and plugins, may override it.
 
-Stays in the main session:
+### Summary
 
-- "Rename this variable and update its uses."
-- "Run the tests and summarize the failures."
+Sonnet works. Opus thinks when asked. You get told when that happens.
 
-Should wake Opus:
+## Reference
 
-- "Brainstorm the architecture for a URL shortener."
-- "Review the design of this module before I build on it."
-- "That's the second fix that didn't work. The test still fails."
+### Agent
+
+- **[deep-thinker](./agents/deep-thinker.md)** (Opus): Heavy reasoning: brainstorming, architecture, planning, hard debugging, design reviews, and problems where two fixes have failed.
+
+### Hook
+
+- **[SessionStart](./hooks/hooks.json)**: Adds the [routing rules](./hooks/orchestrator.md) to the session on startup, resume, `/clear` and compaction.
 
 ## Disable or uninstall
 
-```
+```bash
 claude plugin disable do-not-disturb-opus@do-not-disturb-opus
 claude plugin uninstall do-not-disturb-opus@do-not-disturb-opus
 claude plugin marketplace remove do-not-disturb-opus
 ```
-
-## Limitations
-
-- Routing is prompt-based, so it is not guaranteed. Claude may handle a heavy task itself, delegate a small one, or skip the wake notice.
-- Conflicting rules in your own `CLAUDE.md`, or other agents and plugins, may override this routing.
-- Opus costs more than Sonnet. Each wake adds to your usage.
 
 ## License
 
