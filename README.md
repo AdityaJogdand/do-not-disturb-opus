@@ -80,7 +80,7 @@ You need Claude Code, access to Opus on your plan or API account, and a POSIX sh
 
 **The Problem**. Architecture, planning, hard debugging and design reviews are where you want the stronger model, and you may not remember to switch.
 
-**The Fix** is [`deep-thinker`](./agents/deep-thinker.md), an Opus subagent. Sonnet passes it the goal, context, file paths and constraints, then checks the result before reporting it to you.
+**The Fix** is [`deep-thinker`](./agents/deep-thinker.md), an Opus subagent. It can read, search and browse the web, but cannot edit files or run commands. Sonnet passes it only the relevant context (goal, constraints, key facts, file paths, errors), then checks the result and applies any changes.
 
 <details>
 <summary>Example</summary>
@@ -121,7 +121,7 @@ Sonnet works. Opus thinks when asked. You get told when that happens.
 
 ### Hook
 
-- **[SessionStart](./hooks/hooks.json)**: Adds the [routing rules](./hooks/orchestrator.md) to the session on startup, resume, `/clear` and compaction.
+- **[SessionStart](./hooks/hooks.json)**: Adds the [routing rules](./hooks/orchestrator.md) to the session on startup, resume, `/clear`, compaction and fork.
 
 ## Disable or uninstall
 
