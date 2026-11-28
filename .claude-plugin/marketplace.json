@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "do-not-disturb-opus",
+  "description": "Sonnet main session does small work itself; Opus subagent only for heavy reasoning or after two failed fixes, with a one-line wake notice.",
+  "owner": {
+    "name": "AdityaJogdand",
+    "url": "https://github.com/AdityaJogdand"
+  },
+  "plugins": [
+    {
+      "name": "do-not-disturb-opus",
+      "description": "Sonnet main session does small work itself; Opus subagent only for heavy reasoning or after two failed fixes, with a one-line wake notice.",
+      "source": "./"
+    }
+  ]
+}
