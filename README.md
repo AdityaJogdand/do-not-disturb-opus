@@ -1,3 +1,7 @@
+<p>
+  <img src="./.claude-plugin/icon.png" alt="A sleeping robot with a Do Not Disturb sign" width="240">
+</p>
+
 # Do Not Disturb Opus
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
