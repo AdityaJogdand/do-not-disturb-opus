@@ -68,6 +68,18 @@ Or start a single session with `claude --model sonnet`.
 
 You need Claude Code, access to Opus on your plan or API account, and a POSIX shell with `cat` (used by the hook).
 
+## Use It
+
+One command to remember: `/do-not-disturb-opus:ask` (type `/do` and let autocomplete fill it). Say what you need in your own words, or type nothing for a menu.
+
+```
+/do-not-disturb-opus:ask is this login code safe?
+/do-not-disturb-opus:ask which database should I use?
+/do-not-disturb-opus:ask
+```
+
+It picks one of: check your work, find weak spots, get several opinions (Opus, Sonnet and Haiku, about 3-4x the cost), or plan and build. The last two ask before running. Asking "check this" in plain English also works.
+
 ## Why This Plugin Exists
 
 ### #1: Small Jobs Don't Need The Big Model
@@ -118,6 +130,12 @@ Sonnet works. Opus thinks when asked. You get told when that happens.
 ### Agent
 
 - **[deep-thinker](./agents/deep-thinker.md)** (Opus): Heavy reasoning: brainstorming, architecture, planning, hard debugging, design reviews, and problems where two fixes have failed.
+
+- **[checker](./agents/checker.md)** (Sonnet by default, read-only): Grades finished work or tries to break it.
+
+### Skill
+
+- **[/do-not-disturb-opus:ask](./skills/ask/SKILL.md)**: Picks the pattern from your words.
 
 ### Hook
 

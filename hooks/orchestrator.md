@@ -4,3 +4,5 @@
 - Everything else (quick fixes, small edits, lookups, commands, summaries, conversation): do it yourself. Don't delegate it.
 - Escalation: if your fix for the same problem has failed twice, delegate it to `do-not-disturb-opus:deep-thinker` with what you tried and the errors.
 - Wake notice: before calling it, tell the user in one line: "Waking Opus: <reason>".
+- Checking: if the user asks you to check or verify work, or to find its weak spots, use the `do-not-disturb-opus:checker` subagent (Sonnet) and say so in one line. After risky changes (auth, payments, data migrations, concurrency), offer a check; don't run it unasked.
+- Several opinions or plan-and-build run only through the `/do-not-disturb-opus:ask` command; mention it when it would help.
