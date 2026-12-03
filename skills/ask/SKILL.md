@@ -19,6 +19,6 @@ Otherwise pick the pattern from the user's words. Never ask them to name one. If
 
 Rules:
 - First say one line: "Using <pattern>: <agents>, <cost> cost". If Opus is involved, start it with "Waking Opus:".
-- Before Opinions or Plan and build, ask the user to confirm.
+- Before Opinions or Plan and build, end with one yes/no question: "Run <pattern>?" Yes means run that pattern with its agents. If the task looks too small for it, you may add that they can say no and you'll do it directly, but never make that the recommended choice or what "yes" means.
 - Agents start without the chat history. Pass only the goal, constraints, file paths, the relevant diff and exact errors.
 - After a FAIL, fix what is real and recheck once at most.
