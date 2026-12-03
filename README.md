@@ -10,7 +10,7 @@ A Claude Code plugin that lets Sonnet do the everyday work and wakes Opus only w
 
 Most prompts are small: a rename, a quick fix, a lookup. Some need real thought. Running Opus for all of them costs more than it has to, and switching models by hand is easy to forget. This plugin gives Claude a rule for when to ask for the bigger brain.
 
-It's one subagent, one hook and a few lines of plain text. Read them, change them, make them your own.
+It's two subagents, one skill, one hook and plain text. Read them, change them, make them your own.
 
 ## Installation (30-second setup)
 
@@ -70,7 +70,9 @@ You need Claude Code, access to Opus on your plan or API account, and a POSIX sh
 
 ## Use It
 
-One command to remember: `/do-not-disturb-opus:ask` (type `/do` and let autocomplete fill it). Say what you need in your own words, or type nothing for a menu.
+Just work as usual: Sonnet handles everyday tasks and wakes Opus for hard ones.
+
+For extra help there is one command, `/do-not-disturb-opus:ask`. Say what you need in your own words, or type nothing for a menu.
 
 ```
 /do-not-disturb-opus:ask is this login code safe?
@@ -78,7 +80,30 @@ One command to remember: `/do-not-disturb-opus:ask` (type `/do` and let autocomp
 /do-not-disturb-opus:ask
 ```
 
-It picks one of: check your work, find weak spots, get several opinions (Opus, Sonnet and Haiku, about 3-4x the cost), or plan and build. The last two ask before running. Asking "check this" in plain English also works.
+## Patterns
+
+You don't need to remember these names. The skill picks one from your words.
+
+| Pattern | What happens | Cost | Asks first |
+|---|---|---|---|
+| Check | A checker grades the finished work, pass or fail | Low | No |
+| Weak spots | The checker tries to break it: edge cases, security, failures | Low | No |
+| Opinions | Opus, Sonnet and Haiku answer separately; you get where they agree, where they differ and a decision | High, about 3-4x (estimate) | Yes |
+| Plan and build | Opus plans, Sonnet builds and tests, the checker compares the result with the plan | Medium | Yes |
+
+Asking "check this" or "find weak spots" in plain English also works. After risky changes (auth, payments, data migrations, concurrency), Claude is told to offer a check.
+
+<details>
+<summary><strong>Examples</strong> (restyled excerpts from real test runs)</summary>
+
+<p>
+  <img src="./assets/1-menu.png" alt="The menu shown by the bare command" width="400">
+  <img src="./assets/2-weak-spots.png" alt="The checker finding SQL injection in a login function" width="400">
+  <img src="./assets/3-opinions.png" alt="Three models reaching one decision on a job queue" width="400">
+  <img src="./assets/4-plan-and-build.png" alt="Plan and build creating a todo CLI" width="400">
+</p>
+
+</details>
 
 ## Why This Plugin Exists
 
@@ -127,10 +152,9 @@ Sonnet works. Opus thinks when asked. You get told when that happens.
 
 ## Reference
 
-### Agent
+### Agents
 
 - **[deep-thinker](./agents/deep-thinker.md)** (Opus): Heavy reasoning: brainstorming, architecture, planning, hard debugging, design reviews, and problems where two fixes have failed.
-
 - **[checker](./agents/checker.md)** (Sonnet by default, read-only): Grades finished work or tries to break it.
 
 ### Skill
